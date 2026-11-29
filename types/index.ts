@@ -34,11 +34,13 @@ export interface Ore {
     name: string;
     rarity: OreRarity;
     chance: string; // e.g. "1/500"
+    dropCondition?: string;
     multiplier: number;
     usesMixAverage?: boolean;
     price: number | null;
     color: string;
     location: GameLocation;
+    additionalLocation?: GameLocation;
     calculatorRegion?: GameLocation;
     acquisitionNote?: string;
     trait: string | null; // Trait description or null

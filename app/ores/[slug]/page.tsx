@@ -153,8 +153,14 @@ export default async function OreDetailPage({ params }: PageProps) {
                                 <MapPin className="w-6 h-6" />
                             </div>
                             <div>
-                                <div className="text-xs text-gray-500 font-mono uppercase">Location</div>
+                                <div className="text-xs text-gray-500 font-mono uppercase">{ore.additionalLocation ? 'Locations' : 'Location'}</div>
                                 <div className="text-lg font-bold text-white">{ore.location || 'Unknown'}</div>
+                                {ore.additionalLocation && <div className="text-lg font-bold text-white">{ore.additionalLocation}</div>}
+                                {ore.dropCondition && (
+                                    <p className="mt-2 text-sm text-gray-300">
+                                        {ore.dropCondition} drop rate: <strong className="whitespace-nowrap text-white">{ore.chance}</strong>
+                                    </p>
+                                )}
                             </div>
                         </div>
 
@@ -180,7 +186,9 @@ export default async function OreDetailPage({ params }: PageProps) {
                                 {' '}{ore.usesMixAverage
                                     ? MIX_AVERAGE_DESCRIPTION
                                     : `With a multiplier of ${ore.multiplier}x, it is considered a ${ore.multiplier > 4 ? "high-tier" : "standard"} choice for crafting.`}{' '}
-                                {ore.acquisitionNote ?? (ore.rocks.includes('Crafting') ? `You can craft this ore in ${ore.location}.` : `Players typically farm this ore in ${ore.location}.`)}
+                                {ore.dropCondition
+                                    ? 'Lower tiers have lower drop rates. Check Possible Drops for your tier.'
+                                    : ore.acquisitionNote ?? (ore.rocks.includes('Crafting') ? `You can craft this ore in ${ore.location}.` : `Players typically farm this ore in ${ore.location}.`)}
                             </p>
                         </section>
 
