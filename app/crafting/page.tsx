@@ -1,3 +1,4 @@
+import { MIX_AVERAGE_DESCRIPTION } from '@/lib/ores';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -82,7 +83,7 @@ const CRAFTING_FAQ = [
   },
   {
     q: 'How does the multiplier affect crafting results?',
-    a: 'A higher multiplier gives your weapon or armor stronger base stats. The forge weights ore multipliers by quantity. Bismuth and Fichilliumorite take the weighted average of any regular ores in the mix. With only these special ores, the forge weights Bismuth at 8× and Fichilliumorite at 1×.',
+    a: 'A higher multiplier gives your weapon or armor stronger base stats. The forge weights ore multipliers by quantity. ' + MIX_AVERAGE_DESCRIPTION,
   },
   {
     q: 'Does ore count matter for crafting?',

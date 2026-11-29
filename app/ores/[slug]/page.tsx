@@ -79,6 +79,12 @@ export default async function OreDetailPage({ params }: PageProps) {
 
     const mode = traitForMode(ore, 'armor') && !traitForMode(ore, 'weapon') ? 'armor' : 'weapon';
     const calculatorHref = `/?mode=${mode}&ores=${ore.slug}:3#calculator`;
+    const isTempleOre = ore.location === 'Eclipse Temple';
+    const traitSections = Object.entries({
+        'Weapon and armor': ore.traits?.both,
+        Weapon: ore.traits?.weapon,
+        Armor: ore.traits?.armor
+    }).filter((section): section is [string, string] => Boolean(section[1]));
 
     return (
         <div className="min-h-screen bg-background font-sans text-white pb-20">
@@ -169,9 +175,9 @@ export default async function OreDetailPage({ params }: PageProps) {
                                 <Zap className="w-6 h-6" />
                             </div>
                             <div>
-                                <div className="text-xs text-gray-500 font-mono uppercase">Trait Effect</div>
+                                <div className="text-xs text-gray-500 font-mono uppercase">{isTempleOre ? 'Traits apply to' : 'Trait Effect'}</div>
                                 <div className="text-sm font-medium text-gray-300">
-                                    {ore.trait || 'No special trait'}
+                                    {(isTempleOre ? traitSections.map(([label]) => label).join(' and ') : ore.trait) || 'No special trait'}
                                 </div>
                             </div>
                         </div>
@@ -180,7 +186,10 @@ export default async function OreDetailPage({ params }: PageProps) {
                     {/* Content Body (SEO Rich Text) */}
                     <div className="mt-12 space-y-8 text-gray-300 leading-relaxed">
                         <section>
-                            <h2 className="text-2xl font-bold text-white mb-4">About {ore.name}</h2>
+                            <h2 className="text-2xl font-bold text-white mb-4">{isTempleOre ? 'Where to find' : 'About'} {ore.name}</h2>
+                            {isTempleOre ? (
+                                <p>{ore.acquisitionNote}</p>
+                            ) : (
                             <p>
                                 {ore.name} is a {ore.rarity} tier material in The Forge.
                                 {' '}{ore.usesMixAverage
@@ -190,8 +199,21 @@ export default async function OreDetailPage({ params }: PageProps) {
                                     ? 'Lower tiers have lower drop rates. Check Possible Drops for your tier.'
                                     : ore.acquisitionNote ?? (ore.rocks.includes('Crafting') ? `You can craft this ore in ${ore.location}.` : `Players typically farm this ore in ${ore.location}.`)}
                             </p>
+                            )}
+                            {isTempleOre && ore.usesMixAverage && <p className="mt-3">{MIX_AVERAGE_DESCRIPTION}</p>}
                         </section>
 
+                        {isTempleOre && traitSections.length > 0 && (
+                            <section>
+                                <h2 className="text-2xl font-bold text-white mb-4">Traits at full strength</h2>
+                                {traitSections.map(([label, details]) => (
+                                    <div key={label} className="mb-4 rounded-xl border border-white/10 bg-surface p-5">
+                                        <h3 className="mb-2 font-bold text-white">{label}</h3>
+                                        {details.split('\n').map(line => <p key={line} className="mt-2">{line}</p>)}
+                                    </div>
+                                ))}
+                            </section>
+                        )}
                         <section>
                             <h2 className="text-2xl font-bold text-white mb-4">Example Recipe</h2>
 

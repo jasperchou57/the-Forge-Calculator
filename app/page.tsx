@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Layout/Header';
 import Footer from '@/components/Layout/Footer';
+import { MIX_AVERAGE_DESCRIPTION } from '@/lib/ores';
 import CalculatorDemo from '@/components/Landing/CalculatorDemo';
 import oreData from '@/data/v20260201/ores.json';
 import Card from '@/components/UI/Card';
@@ -33,11 +34,11 @@ import {
 const FAQ_DATA = [
   {
     q: 'What does the ore multiplier tell me?',
-    a: 'The calculator weights ore multipliers by quantity. Six Iron at 0.35× and six Gold at 0.65× give a 0.50× mix. Adding Bismuth or Fichilliumorite to that recipe keeps it at 0.50×. A recipe using only these special ores weights Bismuth at 8× and Fichilliumorite at 1×.'
+    a: 'The calculator weights ore multipliers by quantity. Six Iron at 0.35× and six Gold at 0.65× give a 0.50× mix. ' + MIX_AVERAGE_DESCRIPTION
   },
   {
     q: 'Which ores can I use?',
-    a: `Search all ${oreData.ores.length} ores by name, or choose a world. The W4 filter includes Bamboo Forest, Holy Tree, Jade Spirit Cave, Aurelia Hall, Void Cave and Tower of Hell ores. Star Dust is also under W4. Choose All for Bismuth from Guild Island.`
+    a: `Search all ${oreData.ores.length} ores by name, or filter by location. Choose Eclipse Temple for the 12 dungeon ores. The W4 filter includes Bamboo Forest, Holy Tree, Jade Spirit Cave, Aurelia Hall, Void Cave and Tower of Hell ores. Star Dust is also under W4. Choose All for Bismuth from Guild Island.`
   },
   {
     q: 'Why do traits change when I switch modes?',
@@ -298,6 +299,7 @@ export default function Home() {
           
           <div className="max-w-2xl mx-auto space-y-6">
             {[
+              { ver: "v20261129", date: "Nov 29, 2026", changes: ["Added 12 Eclipse Temple ores with weapon and armor traits", "Updated Tower of Hell Tier 15 drop rates and Eclipse Temple chest sources"] },
               { ver: "v20261122", date: "Nov 22, 2026", changes: ["Added Guild Island’s Bismuth and its Galaxite and Frost Core effects", "Added 11 Tower of Hell ores, including Fichilliumorite and its mixed-recipe multiplier", "Added Star Dust and 5 ores crafted in Void Cave to the World 4 filter", "Added 6 crafted ores from Aurelia Hall and 12 Jade Spirit Cave ores to the World 4 filter"] },
               { ver: "v20261121", date: "Nov 21, 2026", changes: ["Added 15 Holy Tree ores and 13 Bamboo Forest ores to the World 4 filter", "Updated 43 ore multipliers", "Added World 4 filtering for Galaxite and Vooite", "Separated weapon and armor traits in recipe results"] },
               { ver: "v20260201", date: "Feb 1, 2026", changes: ["Listed 88 ores", "Added World 1/2 vs World 3 ore filtering", "URL sharing for forge setups"] },

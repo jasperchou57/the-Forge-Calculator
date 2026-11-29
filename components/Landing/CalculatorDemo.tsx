@@ -14,9 +14,10 @@ import { RefreshCw, Zap, Share2, Check, Minus, Plus, Sword, Shield, AlertCircle 
 const WORLD_GROUPS = {
     'W1/W2': ["Stonewake's Cross", 'Forgotten Kingdom', 'Goblin Cave', 'Enemy Drop'],
     W3: ['Frostspire Expanse', 'The Peak', 'Raven Cave', 'Boss Drop'],
-    W4: ['Bamboo Forest', 'Holy Tree', 'Jade Spirit Cave', 'Aurelia Hall', 'Tower of Hell', 'Void Cave']
+    W4: ['Bamboo Forest', 'Holy Tree', 'Jade Spirit Cave', 'Aurelia Hall', 'Tower of Hell', 'Void Cave'],
+    'Eclipse Temple': ['Eclipse Temple']
 };
-const WORLD_FILTERS = ['All', 'W1/W2', 'W3', 'W4'] as const;
+const WORLD_FILTERS = ['All', 'W1/W2', 'W3', 'W4', 'Eclipse Temple'] as const;
 
 const ORE_BY_SLUG = new Map<string, Ore>(ALL_ORES.map((o) => [o.slug, o]));
 
@@ -379,14 +380,14 @@ const CalculatorDemoInner: React.FC = () => {
                             </button>
                         </div>
 
-                        {/* World Toggle */}
-                        <div className="flex bg-surface rounded-lg p-1 border border-white/5">
+                        {/* Location filters */}
+                        <div className="flex max-w-full flex-wrap bg-surface rounded-lg p-1 border border-white/5">
                             {WORLD_FILTERS.map(world => (
                                 <button
                                     key={world}
                                     aria-pressed={activeWorld === world}
                                     onClick={() => setActiveWorld(world)}
-                                    className={`px-4 py-2 rounded text-sm font-medium transition-colors ${
+                                    className={`px-3 py-2 rounded text-sm font-medium transition-colors ${
                                         activeWorld === world 
                                             ? 'bg-accent-indigo text-white' 
                                             : 'text-gray-400 hover:text-white'

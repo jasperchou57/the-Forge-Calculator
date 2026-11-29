@@ -92,6 +92,19 @@ describe('Calculator Engine - Basic Calculations', () => {
 describe('Reviewed ore data in the calculator', () => {
     const recipe = (slug: string, quantity = 3) => [{ ore: ALL_ORES.find(ore => ore.slug === slug)!, quantity }];
 
+    it('keeps Ewalkerite neutral in mixed recipes and applies its traits to both modes', () => {
+        for (const mode of ['weapon', 'armor'] as const) {
+            const mix = [...recipe('desert-lapis', 1), ...recipe('ruined-mask', 2), ...recipe('ewalkerite', 2)];
+            const stats = calculateForgingStats(mix, mode);
+            expect(stats.totalMultiplier).toBe(16.43);
+            expect(stats.totalOreCount).toBe(5);
+            expect(stats.activeTraits.find(t => t.sourceOre === 'Ewalkerite')?.trait).toContain('240 seconds');
+            expect(stats.activeTraits.some(t => t.sourceOre === 'Ruined Mask')).toBe(mode === 'weapon');
+            expect(calculateForgingStats(recipe('ewalkerite'), mode).totalMultiplier).toBe(1);
+            expect(calculateForgingStats([...recipe('ewalkerite', 2), ...recipe('bismuth', 1)], mode).totalMultiplier).toBe(3.33);
+        }
+    });
+
     it.each([
         [1, 3, 1, 7],
         [1, 3, 5, 7],

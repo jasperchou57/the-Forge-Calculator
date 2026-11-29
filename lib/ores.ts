@@ -3,11 +3,13 @@ import type { CraftingMode, Ore, OreTraits } from '@/types';
 
 const colors: Record<string, string> = data.rarityColors;
 
-export const MIX_AVERAGE_DESCRIPTION = 'Bismuth and Fichilliumorite add to your ore count and copy the weighted average of any regular ores. In recipes made entirely from these two ore types, each Bismuth counts as 8× and each Fichilliumorite as 1×.';
+export const MIX_AVERAGE_DESCRIPTION = 'Bismuth, Ewalkerite and Fichilliumorite count toward the recipe size and take the weighted average of the regular ores. In a mix made only from these three, Bismuth counts as 8× and each of the other two counts as 1×.';
 
 export function traitForMode(ore: Ore, mode: CraftingMode): string | null {
     if (!ore.traits) return ore.trait;
-    return [ore.traits.both, ore.traits[mode]].filter(Boolean).join(' ') || null;
+    const effect = [ore.traits.both, ore.traits[mode]].filter(Boolean).join(' ');
+    if (!effect) return null;
+    return ore.location === 'Eclipse Temple' ? `Full-strength effects\n${effect}` : effect;
 }
 
 export const ALL_ORES: Ore[] = data.ores.map(raw => {
