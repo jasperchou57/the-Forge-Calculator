@@ -33,7 +33,6 @@ export const metadata: Metadata = {
     'the forge crafting',
     'the forge crafting calculator',
     'the forge forging calculator',
-    'the forge crafting test',
     'forge crafting guide',
     'the forge roblox crafting',
   ],
@@ -271,6 +270,47 @@ export default function CraftingPage() {
               </Button>
             </Card>
           </div>
+        </section>
+
+        <section aria-labelledby="straight-sword-recipes" className="border-t border-white/5 pt-12">
+          <h2 id="straight-sword-recipes" className="scroll-mt-24 text-3xl font-bold text-white mb-8 text-center">
+            Straight Sword Recipes
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <Card className="p-6" hoverEffect>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 bg-accent-blue/20 rounded-lg">
+                  <Swords aria-hidden="true" className="w-6 h-6 text-accent-blue" />
+                </div>
+                <h3 className="text-xl font-bold text-white">Rosethorn Rapier &amp; Solaria</h3>
+              </div>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Find each recipe in Eclipse Temple, then forge the sword in the{' '}
+                <strong className="text-gray-200">Crimson Sakura Isles (World 4)</strong>.
+                Each sword has a 1 in 10 base chance within the straight sword category.
+              </p>
+            </Card>
+
+            <Card className="p-6" hoverEffect>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 bg-accent-indigo/20 rounded-lg">
+                  <Anvil aria-hidden="true" className="w-6 h-6 text-accent-indigo" />
+                </div>
+                <h3 className="text-xl font-bold text-white">Classic Sword</h3>
+              </div>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                The Classic Sword is <strong className="text-gray-200">unlocked by default</strong>.
+                Forge it on any of the four islands. Its base chance within the straight sword category is 1 in 12.
+              </p>
+            </Card>
+          </div>
+
+          <p className="mt-4 text-sm text-gray-400 leading-relaxed">
+            For all three swords, the minimum is <strong className="text-gray-200">4 ores</strong> and the
+            recommended mix is <strong className="text-gray-200">6 ores</strong>. To guarantee a specific sword
+            at an eligible forge, select it and add <strong className="text-gray-200">10 Weapon Molds</strong>.
+          </p>
         </section>
 
         <section aria-labelledby="sword-shield-and-armor-sets" className="border-t border-white/5 pt-12">
