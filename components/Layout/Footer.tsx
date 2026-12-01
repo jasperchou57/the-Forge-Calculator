@@ -48,6 +48,11 @@ const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link href="/eclipse-temple" className="hover:text-accent-blue transition-colors">
+                  Eclipse Temple Guide
+                </Link>
+              </li>
+              <li>
                 <Link href="/#setups" className="hover:text-accent-blue transition-colors">
                   Example Mixes
                 </Link>
