@@ -148,16 +148,11 @@ export default function EclipseTemplePage() {
         <section aria-labelledby="upgrades" className="space-y-5">
           <h2 id="upgrades" className={heading}>How to Upgrade Accessories</h2>
           <Card>
-            <div className="space-y-3 p-4 sm:p-6 leading-relaxed text-gray-300">
-              <p>At the <strong>Runemaker</strong>, open <strong>Accessories</strong> and select <strong>Level Up</strong>. All accessories cost gold and essences to upgrade. Dawn, Dusk, and Eclipse pieces also require <strong>Eclipse Stones</strong>. You can recycle spare accessories for more stones.</p>
-              <figure id="runemaker" className="scroll-mt-20 my-4">
-                <Image unoptimized src="/images/eclipse-temple/runemaker-upgrade.webp" width={1306} height={780}
-                  alt="The Runemaker’s Accessories tab with Level Up selected and Reroll beside it."
-                  className="mx-auto aspect-[4/5] h-auto w-full rounded-lg object-cover object-[96%_center] sm:aspect-auto sm:max-w-3xl" />
-                <figcaption className="mt-3 text-sm leading-relaxed text-gray-300">
-                  This Eclipse Ring has a 100% chance to go from +0 to +1. Its bonus stat slots open at +3, +6, and +9.
-                </figcaption>
-              </figure>
+            <div id="runemaker" className="scroll-mt-24 space-y-3 p-4 sm:p-6 leading-relaxed text-gray-300">
+              <p id="upgrade-costs" className="scroll-mt-24">
+                At the <strong>Runemaker</strong>, open <strong>Accessories</strong> and select <strong>Level Up</strong>. All accessories cost gold and essences to upgrade. Dawn, Dusk, and Eclipse pieces also require <strong>Eclipse Stones</strong>. You can recycle spare accessories for more stones.{' '}
+                Select an accessory in <strong>Level Up</strong> to see the gold and materials needed for its next upgrade.
+              </p>
               <p>The first three upgrades are guaranteed. After +3, the success chance falls. A failed attempt keeps your current level and adds <strong>2 percentage points</strong> to your next attempt, up to a <strong>40-point bonus</strong>.</p>
             </div>
             <table aria-label="Accessory level caps and bonus stats" className={table}>
@@ -170,8 +165,8 @@ export default function EclipseTemplePage() {
                 <tr><th scope="row" className={rowHeading}>Sapphire, Dawn, Dusk, Eclipse</th><td className={cell}>+9</td><td className={cell}>+3, +6, +9</td></tr>
               </tbody>
             </table>
-            <p className="border-t border-white/10 p-4 sm:px-6 text-gray-300 leading-relaxed">
-              To change your bonus stats, select <strong>Reroll</strong> in the <strong>Accessories</strong> tab. Lock the stats you want to keep before rerolling the rest. Locking stats increases the cost.
+            <p id="reroll-costs" className="scroll-mt-24 border-t border-white/10 p-4 sm:px-6 text-gray-300 leading-relaxed">
+              Select <strong>Reroll</strong> to change an accessory’s bonus stats. Lock the stats you want to keep. Locking stats costs extra, and the panel shows the total before you reroll.
             </p>
           </Card>
         </section>
