@@ -18,6 +18,13 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description },
 };
 
+const recommendedGearScores = [
+  { difficulty: 'Normal', score: '1,000' },
+  { difficulty: 'Epic', score: '5,000' },
+  { difficulty: 'Legendary', score: '15,000' },
+  { difficulty: 'Mythic', score: '30,000' },
+  { difficulty: 'Hardcore', score: '40,000' },
+];
 const legendaryShared = ['dustshard', 'dunewhirl-fossil', 'desert-lapis', 'ruined-mask', 'cursed-orb', 'holy-iris'];
 const legendaryExtra = ['merfarukite', 'invertite', 'umutite'];
 const pools = [
@@ -58,8 +65,21 @@ export default function EclipseTemplePage() {
           </h1>
           <p id="hardcore-unlock" className="scroll-mt-24 max-w-2xl mx-auto text-base sm:text-lg text-gray-300 leading-relaxed">
             Eclipse Temple is an Island 3 dungeon for 1–4 players. Open <strong>Events (F3) → Dungeons → Eclipse Temple</strong> to enter with your party or use <strong>Find Match</strong>.{' '}
-            Hardcore unlocks after you clear Mythic. The recommended Gear Score is 40,000.
+            Hardcore unlocks after you clear Mythic.
           </p>
+          <section id="gear-score" aria-labelledby="gear-score-heading" className="mx-auto max-w-2xl scroll-mt-24">
+            <Card className="px-3 py-4 sm:px-6">
+              <h2 id="gear-score-heading" className="mb-3 text-base font-semibold text-white">Recommended Gear Score</h2>
+              <dl className="flex flex-wrap justify-center gap-x-4 gap-y-3 sm:gap-x-6">
+                {recommendedGearScores.map(({ difficulty, score }) => (
+                  <div key={difficulty} className="min-w-[4.25rem]">
+                    <dt className="text-sm text-gray-300">{difficulty}</dt>
+                    <dd className="font-semibold tabular-nums text-white">{score}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Card>
+          </section>
           <p className="max-w-2xl mx-auto text-gray-400 leading-relaxed">
             Most mining spots are before the colosseum. Mine on your way to the arena, where <strong>Aurel</strong> and <strong>Selun</strong> merge into the <strong>Eclipse Sovereign</strong>.
           </p>

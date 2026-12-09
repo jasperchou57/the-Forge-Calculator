@@ -185,7 +185,7 @@ export default async function OreDetailPage({ params }: PageProps) {
 
                     {/* Content Body (SEO Rich Text) */}
                     <div className="mt-12 space-y-8 text-gray-300 leading-relaxed">
-                        <section>
+                        <section id={isTempleOre ? 'where-to-find' : undefined} className={isTempleOre ? 'scroll-mt-24' : undefined}>
                             <h2 className="text-2xl font-bold text-white mb-4">{isTempleOre ? 'Where to find' : 'About'} {ore.name}</h2>
                             {isTempleOre ? (
                                 <p>{ore.acquisitionNote}</p>
