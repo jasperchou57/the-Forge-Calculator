@@ -26,6 +26,7 @@ const pools = [
   { difficulty: 'Legendary', shared: legendaryShared, extra: legendaryExtra },
   { difficulty: 'Mythic', shared: [...legendaryShared, ...legendaryExtra], extra: ['aidaite', 'fireatacckite', 'ewalkerite'] },
 ];
+const hardcoreOreSummary = 'The same ores as Mythic, with better odds of finding rare ores.';
 const oreNames = new Map(ALL_ORES.map(ore => [ore.slug, ore.name]));
 
 function OreLinks({ slugs }: { slugs: string[] }) {
@@ -55,8 +56,9 @@ export default function EclipseTemplePage() {
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white">
             Eclipse Temple <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-blue to-accent-indigo">Guide</span>
           </h1>
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-gray-300 leading-relaxed">
-            Eclipse Temple is an Island 3 dungeon for 1–4 players. Open <strong>Events (F3) → Dungeons → Eclipse Temple</strong> to enter with your party or use <strong>Find Match</strong>.
+          <p id="hardcore-unlock" className="scroll-mt-24 max-w-2xl mx-auto text-base sm:text-lg text-gray-300 leading-relaxed">
+            Eclipse Temple is an Island 3 dungeon for 1–4 players. Open <strong>Events (F3) → Dungeons → Eclipse Temple</strong> to enter with your party or use <strong>Find Match</strong>.{' '}
+            Hardcore unlocks after you clear Mythic. The recommended Gear Score is 40,000.
           </p>
           <p className="max-w-2xl mx-auto text-gray-400 leading-relaxed">
             Most mining spots are before the colosseum. Mine on your way to the arena, where <strong>Aurel</strong> and <strong>Selun</strong> merge into the <strong>Eclipse Sovereign</strong>.
@@ -64,7 +66,7 @@ export default function EclipseTemplePage() {
         </header>
 
         <section aria-labelledby="ores" className="space-y-5">
-          <h2 id="ores" className={heading}>Ores by Difficulty</h2>
+          <h2 id="ores" className={`scroll-mt-24 ${heading}`}>Ores by Difficulty</h2>
           <p className="max-w-2xl mx-auto text-center text-gray-300 leading-relaxed">
             Both <strong>Moon Stone</strong> and <strong>Eclipse Rock</strong> can drop <strong>Eclipse Stones</strong> for accessory upgrades.
           </p>
@@ -83,6 +85,10 @@ export default function EclipseTemplePage() {
                     <td className={cell}><OreLinks slugs={pool.extra} /></td>
                   </tr>
                 ))}
+                <tr className="align-top leading-7">
+                  <th scope="row" className={rowHeading}>Hardcore</th>
+                  <td colSpan={2} className={cell}>{hardcoreOreSummary}</td>
+                </tr>
               </tbody>
             </table>
           </Card>
@@ -96,6 +102,10 @@ export default function EclipseTemplePage() {
                 </dl>
               </Card>
             ))}
+            <Card className="p-4 space-y-3">
+              <h3 className="font-bold text-lg text-white">Hardcore</h3>
+              <p className="leading-7">{hardcoreOreSummary}</p>
+            </Card>
           </div>
           <figure id="ore-pity" className="scroll-mt-20 rounded-xl border border-border bg-surface p-4 sm:p-6">
             <h3 className="mb-3 text-lg font-bold text-white">Ore Pity</h3>
@@ -104,8 +114,9 @@ export default function EclipseTemplePage() {
                 alt="Mythic Loot screen showing separate Merfarukite counters of 0/50 for Eclipse Rock and 0/215 for Moon Stone."
                 className="mx-auto h-auto w-full min-w-[46rem] max-w-[882px]" />
             </div>
-            <figcaption className="mt-3 text-sm leading-relaxed text-gray-300">
-              Check your pity counters in <strong>Events → Dungeons → Eclipse Temple → Loot</strong>. Moon Stone and Eclipse Rock track pity separately. You can find the ore early, or get it when its counter fills.
+            <figcaption id="hardcore-pity" className="scroll-mt-24 mt-3 text-sm leading-relaxed text-gray-300">
+              Check your pity counters in <strong>Events → Dungeons → Eclipse Temple → Loot</strong>. Moon Stone and Eclipse Rock track pity separately. You can find the ore early, or get it when its counter fills.{' '}
+              Hardcore has its own ore pity counters, which fill faster.
             </figcaption>
           </figure>
         </section>
@@ -122,6 +133,10 @@ export default function EclipseTemplePage() {
                 <tr><th scope="row" className={rowHeading}>Epic</th><td className={cell}>Chest rewards include a Dawn Chest.</td></tr>
                 <tr><th scope="row" className={rowHeading}>Legendary</th><td className={cell}>Dawn <strong>65%</strong>, Dusk <strong>30%</strong></td></tr>
                 <tr><th scope="row" className={rowHeading}>Mythic</th><td className={cell}>Dawn <strong>100%</strong>, Dusk <strong>40%</strong>, Eclipse <strong>12.5%</strong></td></tr>
+                <tr id="hardcore-chest" className="scroll-mt-24 align-top leading-7">
+                  <th scope="row" className={rowHeading}>Hardcore</th>
+                  <td className={cell}>Each Hardcore clear has a <strong>1 in 10</strong> chance to drop an <strong>Eclipse Accessory Chest</strong>. You can get one chest per day.</td>
+                </tr>
               </tbody>
             </table>
             <p className="border-t border-white/10 px-4 sm:px-6 py-4 text-gray-300 leading-relaxed">
