@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Header from '@/components/Layout/Header';
+import Card from '@/components/UI/Card';
 import { ALL_ORES as ORES_DATA } from '@/lib/ores';
 import oresJSON from '@/data/v20260201/ores.json';
 import { Metadata } from 'next';
@@ -72,6 +73,20 @@ export default function OresHubPage() {
                             <div className="text-xs text-gray-500 uppercase tracking-widest">Items Indexed</div>
                         </div>
                     </div>
+
+                    <section id="christmas-ore-wishes" aria-labelledby="christmas-ore-wishes-heading" className="scroll-mt-24">
+                        <Card className="p-5 sm:p-6">
+                            <h2 id="christmas-ore-wishes-heading" className="text-xl font-bold text-white mb-3">
+                                Christmas Ore Wishes
+                            </h2>
+                            <p className="text-sm text-gray-400 leading-relaxed">
+                                Open <strong className="text-gray-200">Events → Frostforge → Wish</strong>,
+                                choose an available ore, and select <strong className="text-gray-200">Send Letter</strong>.
+                                The next rock you break awards your chosen ore. Available ores depend on your progression,
+                                and you can make a wish every three days.
+                            </p>
+                        </Card>
+                    </section>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {ORES_DATA.map((ore) => (

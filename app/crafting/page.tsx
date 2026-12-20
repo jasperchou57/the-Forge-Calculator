@@ -367,6 +367,55 @@ export default function CraftingPage() {
           </div>
         </section>
 
+        <section aria-labelledby="christmas-event" className="border-t border-white/5 pt-12">
+          <h2 id="christmas-event" className="scroll-mt-24 text-3xl font-bold text-white mb-8 text-center">
+            Christmas Event
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <Card className="p-6" hoverEffect>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 bg-accent-blue/20 rounded-lg">
+                  <Swords aria-hidden="true" className="w-6 h-6 text-accent-blue" />
+                </div>
+                <h3 id="christmas-weapon-recipes" className="scroll-mt-24 text-xl font-bold text-white">
+                  Christmas Weapon Recipes
+                </h3>
+              </div>
+              <ul className="space-y-4 text-sm text-gray-400 leading-relaxed">
+                <li>
+                  <strong className="text-gray-200">Reindeer Katana</strong> — Claim the recipe from the final
+                  Frostforge Daily Gift, dated January 4, 2027.
+                </li>
+                <li>
+                  <strong className="text-gray-200">Krampus Spear</strong> — Complete Frostbound Workshop for
+                  a chance to obtain the recipe.
+                </li>
+                <li>
+                  <strong className="text-gray-200">Jingle Dagger</strong> — Get the recipe through Frostforge Gift Pulls.
+                  One pull costs 100 Snow Stars, or 900 for 10 pulls.
+                </li>
+              </ul>
+            </Card>
+
+            <Card className="p-6" hoverEffect>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 bg-accent-indigo/20 rounded-lg">
+                  <Anvil aria-hidden="true" className="w-6 h-6 text-accent-indigo" />
+                </div>
+                <h3 id="santa-gear-quality" className="scroll-mt-24 text-xl font-bold text-white">
+                  Upgrade Gear Quality with Santa
+                </h3>
+              </div>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Santa visits every four hours and drops presents across the island. Talk to him after he lands and
+                spend <strong className="text-gray-200">Snow Stars</strong> to raise your weapon or armor quality
+                up to <strong className="text-gray-200">100%</strong>.
+              </p>
+            </Card>
+          </div>
+        </section>
+
         <section aria-labelledby="molds-and-ore-crafting" className="border-t border-white/5 pt-12">
           <h2 id="molds-and-ore-crafting" className="scroll-mt-24 text-3xl font-bold text-white mb-8 text-center">
             Molds &amp; Ore Crafting
