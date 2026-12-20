@@ -272,6 +272,21 @@ export default function CraftingPage() {
           </div>
         </section>
 
+        <section aria-labelledby="weapon-mastery" className="border-t border-white/5 pt-12">
+          <h2 id="weapon-mastery" className="scroll-mt-24 text-3xl font-bold text-white mb-8 text-center">
+            Weapon Mastery
+          </h2>
+          <Card className="p-6">
+            <p className="text-sm text-gray-400 leading-relaxed">
+              Each weapon type has its own Mastery. The first skill is available at level{' '}
+              <strong className="text-gray-200">0</strong>, and the next two unlock at levels{' '}
+              <strong className="text-gray-200">40</strong> and <strong className="text-gray-200">70</strong>.
+              You can equip two skills at a time. Depending on the skill, you can deal damage, stun enemies,
+              or support allies with barriers and buffs.
+            </p>
+          </Card>
+        </section>
+
         <section aria-labelledby="straight-sword-recipes" className="border-t border-white/5 pt-12">
           <h2 id="straight-sword-recipes" className="scroll-mt-24 text-3xl font-bold text-white mb-8 text-center">
             Straight Sword Recipes

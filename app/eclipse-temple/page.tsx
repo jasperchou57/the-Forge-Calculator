@@ -155,7 +155,10 @@ export default function EclipseTemplePage() {
                 <tr><th scope="row" className={rowHeading}>Mythic</th><td className={cell}>Dawn <strong>100%</strong>, Dusk <strong>40%</strong>, Eclipse <strong>12.5%</strong></td></tr>
                 <tr id="hardcore-chest" className="scroll-mt-24 align-top leading-7">
                   <th scope="row" className={rowHeading}>Hardcore</th>
-                  <td className={cell}>Each Hardcore clear has a <strong>1 in 10</strong> chance to drop an <strong>Eclipse Accessory Chest</strong>. You can get one chest per day.</td>
+                  <td className={cell}>
+                    Hardcore can drop the same Dawn, Dusk, and Eclipse accessories as Mythic. Each Hardcore clear
+                    also has a <strong>1 in 10</strong> chance to drop an <strong>Eclipse Accessory Chest</strong>. You can get one chest per day.
+                  </td>
                 </tr>
               </tbody>
             </table>
