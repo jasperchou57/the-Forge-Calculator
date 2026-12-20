@@ -186,6 +186,20 @@ export default function Home() {
           </Card>
         </section>
 
+        <section id="frostforge-guide" aria-labelledby="frostforge-guide-heading" className="scroll-mt-24">
+          <Card className="p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-2">
+              <h2 id="frostforge-guide-heading" className="text-xl font-bold text-white">Frostforge Christmas Event</h2>
+              <p className="text-sm text-gray-400">
+                Learn how to earn Snow Stars, clear Frostbound Workshop and collect Christmas weapon recipes.
+              </p>
+            </div>
+            <Button asChild variant="secondary" className="w-full sm:w-auto shrink-0">
+              <Link href="/frostforge">Read Frostforge Guide</Link>
+            </Button>
+          </Card>
+        </section>
+
         {/* H2: BEST FORGE SETUPS */}
         <section id="setups" className="border-t border-white/5 pt-12 scroll-mt-24">
           <div className="text-center mb-8">

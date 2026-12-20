@@ -414,6 +414,11 @@ export default function CraftingPage() {
               </p>
             </Card>
           </div>
+          <p className="mt-4 text-center text-sm">
+            <Link id="frostforge-guide-link" href="/frostforge" className="scroll-mt-24 text-blue-300 underline decoration-blue-300/30 underline-offset-4 hover:text-white focus-visible:text-white">
+              Read the full Frostforge Guide
+            </Link>
+          </p>
         </section>
 
         <section aria-labelledby="molds-and-ore-crafting" className="border-t border-white/5 pt-12">

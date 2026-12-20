@@ -85,6 +85,9 @@ export default function OresHubPage() {
                                 The next rock you break awards your chosen ore. Available ores depend on your progression,
                                 and you can make a wish every three days.
                             </p>
+                            <Link href="/frostforge#ore-wishes" className="mt-3 inline-block text-sm text-blue-300 underline decoration-blue-300/30 underline-offset-4 hover:text-white focus-visible:text-white">
+                                See Ore Wishes in the Frostforge Guide
+                            </Link>
                         </Card>
                     </section>
 

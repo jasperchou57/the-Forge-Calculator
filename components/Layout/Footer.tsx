@@ -52,6 +52,11 @@ const Footer: React.FC = () => {
                   Eclipse Temple Guide
                 </Link>
               </li>
+              <li id="frostforge-footer" className="scroll-mt-24">
+                <Link href="/frostforge" className="hover:text-accent-blue transition-colors">
+                  Frostforge Guide
+                </Link>
+              </li>
               <li>
                 <Link href="/#setups" className="hover:text-accent-blue transition-colors">
                   Example Mixes
