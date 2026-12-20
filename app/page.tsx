@@ -313,6 +313,16 @@ export default function Home() {
           
           <div className="max-w-2xl mx-auto space-y-6">
             {[
+              {
+                ver: "v20261220",
+                date: "Dec 20, 2026",
+                changes: [
+                  "Added the Frostforge Christmas event guide, including Frostbound Workshop, shop rewards and five new races.",
+                  "Added Christmas weapon recipe sources and Santa gear quality upgrades to the crafting guide.",
+                  "Added Christmas ore wish instructions to the ore directory.",
+                  "Added Equipment Look ore-color customization to the crafting guide."
+                ]
+              },
               { ver: "v20261129", date: "Nov 29, 2026", changes: ["Added 12 Eclipse Temple ores with weapon and armor traits", "Updated Tower of Hell Tier 15 drop rates and Eclipse Temple chest sources"] },
               { ver: "v20261122", date: "Nov 22, 2026", changes: ["Added Guild Island’s Bismuth and its Galaxite and Frost Core effects", "Added 11 Tower of Hell ores, including Fichilliumorite and its mixed-recipe multiplier", "Added Star Dust and 5 ores crafted in Void Cave to the World 4 filter", "Added 6 crafted ores from Aurelia Hall and 12 Jade Spirit Cave ores to the World 4 filter"] },
               { ver: "v20261121", date: "Nov 21, 2026", changes: ["Added 15 Holy Tree ores and 13 Bamboo Forest ores to the World 4 filter", "Updated 43 ore multipliers", "Added World 4 filtering for Galaxite and Vooite", "Separated weapon and armor traits in recipe results"] },
@@ -320,7 +330,7 @@ export default function Home() {
               { ver: "v20260115", date: "Jan 15, 2026", changes: ["Added Frostspire Expanse ores", "Fixed trait activation threshold calculation", "Mobile UI improvements"] },
               { ver: "v20260101", date: "Jan 1, 2026", changes: ["Initial release with core calculator", "Weapon categories and armor classes", "Basic probability tables"] }
             ].map((log, i) => (
-              <div key={i} className="flex gap-4 p-4 bg-surface/30 rounded-xl border border-white/5">
+              <div key={i} id={log.ver} className="scroll-mt-24 flex gap-4 p-4 bg-surface/30 rounded-xl border border-white/5">
                 <div className="text-right min-w-[100px]">
                   <div className="text-accent-blue font-mono font-bold">{log.ver}</div>
                   <div className="text-xs text-gray-600">{log.date}</div>
