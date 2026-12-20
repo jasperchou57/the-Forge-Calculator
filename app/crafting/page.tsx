@@ -486,6 +486,23 @@ export default function CraftingPage() {
           </div>
         </section>
 
+        <section aria-labelledby="equipment-look" className="border-t border-white/5 pt-12">
+          <h2 id="equipment-look" className="scroll-mt-24 text-3xl font-bold text-white mb-8 text-center">
+            Equipment Look
+          </h2>
+          <Card className="p-6 space-y-3">
+            <p className="text-sm text-gray-400 leading-relaxed">
+              Open your Equipment Bag and select <strong className="text-gray-200">Look</strong> to customize
+              weapons and armor with ore colors. Choose your <strong className="text-gray-200">Main</strong> and{' '}
+              <strong className="text-gray-200">Accent</strong> colors separately.
+            </p>
+            <p className="text-sm text-gray-400 leading-relaxed">
+              Spend ores once to unlock a color permanently. Your colors carry over when you switch equipment,
+              and your stats stay the same.
+            </p>
+          </Card>
+        </section>
+
         {/* Section: Crafting Tips */}
         <section className="border-t border-white/5 pt-12">
           <h2 className="text-3xl font-bold text-white mb-8 text-center">Crafting Tips & Common Mistakes</h2>
